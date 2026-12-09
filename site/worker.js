@@ -24,6 +24,11 @@ export function createSiteWorker(assets) {
       }
       headers.set('Content-Type', asset.type);
       headers.set('Cache-Control', path === '/' ? 'public, max-age=0, must-revalidate' : 'public, max-age=300');
+      if (path === '/index.md') {
+        headers.set('Link', '<https://xstreak.megabyte.sh/>; rel="canonical"');
+        headers.set('X-Robots-Tag', 'noindex');
+      }
+      if (path === '/') headers.set('Link', '</index.md>; rel="alternate"; type="text/markdown"');
       if (path.endsWith('.zip')) headers.set('Content-Disposition', 'attachment; filename="x-streak.zip"');
       const body = request.method === 'HEAD' ? null : asset.base64
         ? Uint8Array.from(atob(asset.body), char => char.charCodeAt(0))
