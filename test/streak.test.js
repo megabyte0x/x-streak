@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getStreak, isXUrl } from '../extension/streak.js';
+import { formatStreakTimer, getStreak, isXUrl } from '../extension/streak.js';
 
 test('counts X URLs with paths, fragments, subdomains, or a DNS root dot', () => {
   for (const url of [
@@ -40,4 +40,14 @@ test('counts only complete 24-hour days and computes the next refresh', () => {
 
 test('does not show negative streaks if the clock is set back', () => {
   assert.deepEqual(getStreak(1, 0), { days: 0, nextDayAt: 86_400_001 });
+});
+
+test('formats elapsed time in whole seconds with zero padding and unbounded days', () => {
+  const start = 42_000;
+  const day = 86_400_000;
+  assert.equal(formatStreakTimer(start, start - 1000), '00:00:00:00');
+  assert.equal(formatStreakTimer(start, start + 999), '00:00:00:00');
+  assert.equal(formatStreakTimer(start, start + day - 1), '00:23:59:59');
+  assert.equal(formatStreakTimer(start, start + day), '01:00:00:00');
+  assert.equal(formatStreakTimer(start, start + 123 * day + 7_384_000), '123:02:03:04');
 });

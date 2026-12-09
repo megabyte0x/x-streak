@@ -1,6 +1,6 @@
 # X Streak
 
-Count full 24-hour days without opening X. The number appears on the extension's toolbar icon when pinned. Click the icon to see the current streak.
+Count full 24-hour days without opening X. The pinned toolbar icon shows the day count, and the popup shows the live streak in days, hours, minutes, and seconds.
 
 ## Install in Brave
 
@@ -18,7 +18,7 @@ Click **X Streak** in the toolbar and enter a domain or URL prefix under **Block
 - `reddit.com` blocks the whole site and its subdomains.
 - `www.youtube.com/shorts` blocks that path prefix on that exact host. Path and query matching is case-sensitive and works with both HTTP and HTTPS.
 
-Blocked pages show the URL instead of the site. Adding an entry also redirects matching tabs that are already open. A blocked visit to X does not reset the streak. To unblock a site, click **Remove** beside its entry and revisit the URL.
+Blocked pages show the URL and the live streak timer instead of the site. Adding an entry also redirects matching tabs that are already open. A blocked visit to X does not reset the streak. To unblock a site, click **Remove** beside its entry and revisit the URL.
 
 Brave needs to grant site access to enforce the blocklist on arbitrary sites. The extension stores the streak timestamp and the block entries locally. It does not save browsing history or send data off-device.
 

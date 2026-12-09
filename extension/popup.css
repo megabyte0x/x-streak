@@ -31,6 +31,19 @@ h1 {
   margin: 0;
 }
 
+.timer {
+  margin: 12px 0 0;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.timer-units {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
 section {
   border-top: 1px solid light-dark(#b7d5c8, #476358);
   margin-top: 18px;
