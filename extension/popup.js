@@ -1,4 +1,7 @@
 import { getStreak } from './streak.js';
+import { startStreakTimer } from './streak-timer.js';
+
+startStreakTimer(document.querySelector('#streak-timer')).catch(console.error);
 
 const streak = document.querySelector('#streak');
 const { startedAt = Date.now() } = await chrome.storage.local.get('startedAt');

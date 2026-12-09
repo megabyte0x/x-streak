@@ -19,3 +19,27 @@ h1 {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+
+section {
+  border-top: 1px solid light-dark(#b7d5c8, #476358);
+  margin: 24px 0;
+  padding-top: 16px;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+#streak-timer {
+  color: light-dark(#0b7660, #75e0b4);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin: 0;
+}
+
+.timer-units {
+  font-size: 0.85rem;
+  margin: 0;
+}
