@@ -1,0 +1,10 @@
+{
+  "name": "x-streak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "sh scripts/build.sh"
+  }
+}
