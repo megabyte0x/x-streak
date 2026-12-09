@@ -32,3 +32,7 @@ npm run build
 ```
 
 There are no dependencies to install. The build writes `dist/x-streak.zip`.
+
+## Chrome Web Store
+
+See the [publishing guide](docs/PUBLISHING.md) for the one-time unlisted listing setup and automatic updates.
