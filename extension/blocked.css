@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: light-dark(#f3fbf7, #142920);
+  color: light-dark(#16372b, #e6fff4);
+}
+
+main {
+  margin: 12vh auto 0;
+  max-width: 34rem;
+  padding: 24px;
+}
+
+h1 {
+  margin: 8px 0;
+}
+
+#blocked-url {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
