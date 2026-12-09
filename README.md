@@ -36,3 +36,24 @@ There are no dependencies to install. The build writes `dist/x-streak.zip`.
 ## Chrome Web Store
 
 See the [publishing guide](docs/PUBLISHING.md) for the one-time unlisted listing setup and automatic updates.
+
+## Landing page
+
+The single-page website lives in `site/` and is hosted on Cloudflare Workers at
+<https://xstreak.megabyte.sh>. It has a live, resettable example timer and Chrome/Brave
+installation instructions. The downloadable ZIP is built from `extension/`, not a
+separately maintained release. The preview timer is illustrative and never tracks visits.
+
+```sh
+npm run build:site
+npm run serve:site
+```
+
+Open <http://localhost:3000>. No npm dependencies are required. The site uses Google
+Fonts with system font fallbacks; it has no analytics or cookies. The extension itself
+does not make network requests.
+
+`npm run build:site` bundles the small static assets and extension ZIP atomically into
+`dist/site/worker.mjs`. Deploy that ES module with the Cloudflare MCP or Wrangler,
+using `wrangler.jsonc` (Worker: `x-streak-landing`, custom domain: `xstreak.megabyte.sh`).
+The Worker only serves exact known paths and supports GET/HEAD, with a restrictive CSP.
