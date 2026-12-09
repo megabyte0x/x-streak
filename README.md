@@ -11,7 +11,16 @@ Count full 24-hour days without opening X. The number appears on the extension's
 
 The streak starts at zero on installation. Opening any page on `x.com` or one of its subdomains restarts the clock, including when a redirect takes you to X. A link to X on another site does not count until you open it. Private windows are only tracked if you enable **Allow in Private** for the extension in Brave.
 
-The extension stores one timestamp locally. It does not keep a list of URLs or send anything off-device.
+## Block sites and URLs
+
+Click **X Streak** in the toolbar and enter a domain or URL prefix under **Blocked URLs**. Nothing is blocked by default.
+
+- `reddit.com` blocks the whole site and its subdomains.
+- `www.youtube.com/shorts` blocks that path prefix on that exact host. Path and query matching is case-sensitive and works with both HTTP and HTTPS.
+
+Blocked pages show the URL instead of loading the site. A blocked visit to X does not reset the streak. To unblock a site, click **Remove** beside its entry and revisit the URL.
+
+Brave needs to grant site access to enforce the blocklist on arbitrary sites. The extension stores the streak timestamp and the block entries locally. It does not save browsing history or send data off-device.
 
 ## Develop
 

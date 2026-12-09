@@ -5,7 +5,7 @@
 
 body {
   margin: 0;
-  min-width: 235px;
+  width: 320px;
   background: light-dark(#f3fbf7, #142920);
   color: light-dark(#16372b, #e6fff4);
 }
@@ -29,4 +29,70 @@ h1 {
 
 .caption {
   margin: 0;
+}
+
+section {
+  border-top: 1px solid light-dark(#b7d5c8, #476358);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+label, #block-status {
+  font-size: 0.85rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+input, button {
+  border: 1px solid light-dark(#82a698, #688378);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  padding: 5px 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.add {
+  background: #0b7660;
+  border-color: #0b7660;
+  color: #fff;
+}
+
+#block-status {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  padding: 0;
+}
+
+li {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
 }
