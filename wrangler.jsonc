@@ -1,0 +1,9 @@
+{
+  "name": "x-streak-landing",
+  "main": "dist/site/worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "routes": [{ "pattern": "xstreak.megabyte.sh", "custom_domain": true }],
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+  "build": { "command": "npm run build:site" }
+}
