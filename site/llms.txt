@@ -1,0 +1,18 @@
+# X Streak
+
+> X Streak is a free, open-source extension for desktop Chrome and Brave that tracks time away from X (Twitter) and optionally blocks distracting sites.
+
+Each streak day is a complete 24-hour period without opening x.com or its subdomains. Blocking is optional and off by default. Streak and blocklist data stay in the browser; the extension has no account, analytics, or saved browsing history. X Streak is independent and not affiliated with X Corp. It is not a posting-streak tracker or a mobile app.
+
+## Product and installation
+
+- [X Streak homepage](https://xstreak.megabyte.sh/): Product overview, illustrative demo, and frequently asked questions.
+- [Product and installation guide](https://xstreak.megabyte.sh/index.md): Plain-text version of the homepage, including limits and privacy details.
+- [Chrome and Brave setup](https://xstreak.megabyte.sh/#install): Download, unzip, enable Developer mode, and Load unpacked.
+- [Extension ZIP](https://xstreak.megabyte.sh/downloads/x-streak.zip): The extension built from the same repository version as the site.
+
+## Source and support
+
+- [Source code and documentation](https://github.com/megabyte0x/x-streak): Public extension repository maintained by megabyte0x.
+- [Privacy policy](https://github.com/megabyte0x/x-streak/blob/main/store/PRIVACY.md): What the extension checks and stores locally.
+- [Help and feedback](https://github.com/megabyte0x/x-streak/issues): Report a problem or request a feature.

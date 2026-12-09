@@ -57,3 +57,16 @@ does not make network requests.
 `dist/site/worker.mjs`. Deploy that ES module with the Cloudflare MCP or Wrangler,
 using `wrangler.jsonc` (Worker: `x-streak-landing`, custom domain: `xstreak.megabyte.sh`).
 The Worker only serves exact known paths and supports GET/HEAD, with a restrictive CSP.
+
+The build also emits server-rendered SoftwareApplication/WebPage/WebSite JSON-LD,
+`robots.txt`, `sitemap.xml`, `llms.txt`, and a Markdown guide at `/index.md` generated
+from the page's visible features, installation steps, and FAQs. The Markdown alternate
+is `noindex` with a canonical header pointing to the homepage, so it is not a competing
+search landing page. The extension version in the page and schema comes from its manifest.
+The inline JSON-LD is allowed by an exact CSP hash rather than `unsafe-inline`.
+
+The 1200×630 social preview is `assets/social-card.png`; its editable SVG source is
+alongside it. The page's factual copy and metadata follow [Claude SEO](https://claude-seo.md/)
+guidance. Discovery files and schema help describe the product; they do not guarantee
+indexing, rich results, rankings, or AI citations. Software-app rich-result eligibility
+requires genuine reviews or ratings; none are fabricated here.
