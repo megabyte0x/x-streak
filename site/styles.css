@@ -327,6 +327,8 @@ details p{font-size:11px}
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
 /* Keep decorative elements inside the visual and below all demo controls. */
+:root{--orange:#c44827;--muted:#656d5f}
+.browser-note,.download-note,.install-footnote,.feature-number,.install-steps p,.site-footer>span,.site-footer>p,.visual-caption,.demo-bottom,.floating-note,.manifesto-caption,.browser-tabs button,.install-steps li>span{color:#626c58}
 .hero-visual{padding-bottom:112px;overflow:clip;overflow-clip-margin:20px}
 .floating-badge{bottom:14px;right:5px;pointer-events:none}
 .visual-caption{bottom:38px;left:5px;max-width:44%;font-size:12px}
