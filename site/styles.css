@@ -331,6 +331,10 @@ details p{font-size:11px}
 .floating-badge{bottom:14px;right:5px;pointer-events:none}
 .visual-caption{bottom:38px;left:5px;max-width:44%;font-size:12px}
 @media(max-width:600px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{min-width:0}
+  .hero h1{font-size:clamp(44px,14.8vw,62px)}
+  .install-card-top{flex-wrap:wrap}
   .hero-visual{padding-bottom:110px}
   .floating-badge{bottom:15px;right:0}
   .visual-caption{bottom:32px;max-width:43%;font-size:11px}
