@@ -3,14 +3,9 @@ import { entryPattern, makeBlockRule, normalizeEntry } from './blocklist.js';
 
 const DAY_ALARM = 'streak-day';
 const BLOCKED_PAGE = chrome.runtime.getURL('blocked.html');
-const xNavigations = {
-  url: [
-    { schemes: ['http', 'https'], hostEquals: 'x.com' },
-    { schemes: ['http', 'https'], hostSuffix: '.x.com' },
-    { schemes: ['http', 'https'], hostEquals: 'x.com.' },
-    { schemes: ['http', 'https'], hostSuffix: '.x.com.' },
-  ],
-};
+const WEB_NAVIGATIONS = { url: [{ schemes: ['http', 'https'] }] };
+const HTTP_URL = /^https?:\/\//;
+const redirecting = new Set();
 let pending = Promise.resolve();
 let pendingBlocklist = Promise.resolve();
 
@@ -32,13 +27,50 @@ function refresh(visitedAt) {
       chrome.alarms.create(DAY_ALARM, { when: nextDayAt }),
     ]);
   }).catch(console.error);
+  return pending;
 }
 
-function recordVisit({ frameId, url, documentLifecycle }) {
-  if (frameId === 0 && documentLifecycle !== 'prerender' && isXUrl(url)) {
-    refresh(Date.now());
+function isBlocked(url, entries) {
+  return entries.some((entry) => new RegExp(entryPattern(entry)).test(url));
+}
+
+async function redirectTab(tabId, url) {
+  const key = `${tabId}:${url}`;
+  if (redirecting.has(key)) return;
+  redirecting.add(key);
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if ((tab.pendingUrl ?? tab.url) === url) {
+      await chrome.tabs.update(tabId, { url: `${BLOCKED_PAGE}#${url}` });
+    }
+  } finally {
+    redirecting.delete(key);
   }
 }
+
+async function redirectOpenTabs(entries) {
+  const tabs = await chrome.tabs.query({});
+  await Promise.all(tabs.map(({ id, pendingUrl, url }) => {
+    const current = pendingUrl ?? url;
+    if (current && isBlocked(current, entries)) return redirectTab(id, current).catch(console.error);
+  }));
+}
+
+async function handleNavigation({ tabId, url }, recordVisit) {
+  if (!url || !HTTP_URL.test(url)) return;
+  await pendingBlocklist;
+  const { blockedUrls = [] } = await chrome.storage.local.get('blockedUrls');
+  if (isBlocked(url, blockedUrls)) {
+    await redirectTab(tabId, url);
+  } else if (recordVisit && isXUrl(url)) {
+    await refresh(Date.now());
+  }
+}
+
+const onTopLevelNavigation = (recordVisit) => (details) => {
+  if (details.frameId !== 0 || details.documentLifecycle === 'prerender') return;
+  return handleNavigation(details, recordVisit).catch(console.error);
+};
 
 async function updateBlocklist({ type, value }) {
   const { blockedUrls = [] } = await chrome.storage.local.get('blockedUrls');
@@ -66,19 +98,7 @@ async function updateBlocklist({ type, value }) {
     });
     throw error;
   }
-}
-
-async function checkSameDocumentNavigation(details) {
-  const { frameId, url, tabId, documentLifecycle } = details;
-  if (frameId !== 0 || documentLifecycle === 'prerender') return;
-  const { blockedUrls = [] } = await chrome.storage.local.get('blockedUrls');
-  if (blockedUrls.some((entry) => new RegExp(entryPattern(entry)).test(url))) {
-    if ((await chrome.tabs.get(tabId)).url === url) {
-      await chrome.tabs.update(tabId, { url: `${BLOCKED_PAGE}#${url}` });
-    }
-  } else {
-    recordVisit(details);
-  }
+  if (type === 'add-block') await redirectOpenTabs([entry]).catch(console.error);
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -91,13 +111,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true;
 });
 
-chrome.runtime.onInstalled.addListener(() => refresh());
-chrome.runtime.onStartup.addListener(() => refresh());
+function initialize() {
+  refresh();
+  return chrome.storage.local.get('blockedUrls')
+    .then(({ blockedUrls = [] }) => {
+      if (blockedUrls.length) return redirectOpenTabs(blockedUrls);
+    }).catch(console.error);
+}
+
+chrome.runtime.onInstalled.addListener(initialize);
+chrome.runtime.onStartup.addListener(initialize);
 chrome.alarms.onAlarm.addListener(({ name }) => {
   if (name === DAY_ALARM) refresh();
 });
-chrome.webNavigation.onCommitted.addListener(recordVisit, xNavigations);
-const webNavigations = { url: [{ schemes: ['http', 'https'] }] };
-const handleSameDocumentNavigation = (details) => checkSameDocumentNavigation(details).catch(console.error);
-chrome.webNavigation.onHistoryStateUpdated.addListener(handleSameDocumentNavigation, webNavigations);
-chrome.webNavigation.onReferenceFragmentUpdated.addListener(handleSameDocumentNavigation, webNavigations);
+chrome.webNavigation.onBeforeNavigate.addListener(onTopLevelNavigation(false), WEB_NAVIGATIONS);
+const onVisit = onTopLevelNavigation(true);
+chrome.webNavigation.onCommitted.addListener(onVisit, WEB_NAVIGATIONS);
+chrome.webNavigation.onHistoryStateUpdated.addListener(onVisit, WEB_NAVIGATIONS);
+chrome.webNavigation.onReferenceFragmentUpdated.addListener(onVisit, WEB_NAVIGATIONS);
+chrome.tabs.onUpdated.addListener((tabId, changes, tab) => {
+  const url = changes.url ?? (changes.status === 'loading' ? tab.pendingUrl : undefined);
+  return handleNavigation({ tabId, url }, false).catch(console.error);
+});

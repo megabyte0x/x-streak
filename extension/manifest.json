@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X Streak",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Count days without opening X, show your streak on the toolbar, and block sites you choose.",
   "permissions": ["alarms", "declarativeNetRequestWithHostAccess", "storage", "webNavigation"],
   "host_permissions": ["http://*/*", "https://*/*"],
