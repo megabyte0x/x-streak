@@ -72,11 +72,23 @@ const onTopLevelNavigation = (recordVisit) => (details) => {
   return handleNavigation(details, recordVisit).catch(console.error);
 };
 
-function replaceBlockRules(previous, next) {
-  return chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: previous.map((_, index) => index + 1),
-    addRules: next.map((entry, index) => makeBlockRule(entry, index + 1, BLOCKED_PAGE)),
-  });
+async function replaceBlockRules(previous, next) {
+  const dnr = chrome.declarativeNetRequest;
+  const removeRuleIds = previous.map((_, index) => index + 1);
+  const addRules = next.map((entry, index) => makeBlockRule(entry, index + 1, BLOCKED_PAGE));
+  try {
+    await dnr.updateDynamicRules({ removeRuleIds, addRules });
+  } catch (error) {
+    const support = await Promise.all(addRules.map(({ condition }) => dnr.isRegexSupported({
+      regex: condition.regexFilter,
+      isCaseSensitive: condition.isUrlFilterCaseSensitive,
+      requireCapturing: true,
+    })));
+    // Keep oversized entries in storage for the navigation fallback.
+    const supportedRules = addRules.filter((_, index) => support[index].reason !== 'memoryLimitExceeded');
+    if (supportedRules.length === addRules.length) throw error;
+    await dnr.updateDynamicRules({ removeRuleIds, addRules: supportedRules });
+  }
 }
 
 async function updateBlocklist({ type, value }) {
