@@ -72,6 +72,13 @@ const onTopLevelNavigation = (recordVisit) => (details) => {
   return handleNavigation(details, recordVisit).catch(console.error);
 };
 
+function replaceBlockRules(previous, next) {
+  return chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: previous.map((_, index) => index + 1),
+    addRules: next.map((entry, index) => makeBlockRule(entry, index + 1, BLOCKED_PAGE)),
+  });
+}
+
 async function updateBlocklist({ type, value }) {
   const { blockedUrls = [] } = await chrome.storage.local.get('blockedUrls');
   const entry = normalizeEntry(value);
@@ -82,20 +89,11 @@ async function updateBlocklist({ type, value }) {
   const next = type === 'add-block'
     ? [...blockedUrls, entry]
     : blockedUrls.filter((item) => item.value !== entry.value);
-  const rulesFor = (items) => items.map((item, index) => makeBlockRule(item, index + 1, BLOCKED_PAGE));
-  const idsFor = (items) => items.map((_, index) => index + 1);
-
-  await chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: idsFor(blockedUrls),
-    addRules: rulesFor(next),
-  });
+  await replaceBlockRules(blockedUrls, next);
   try {
     await chrome.storage.local.set({ blockedUrls: next });
   } catch (error) {
-    await chrome.declarativeNetRequest.updateDynamicRules({
-      removeRuleIds: idsFor(next),
-      addRules: rulesFor(blockedUrls),
-    });
+    await replaceBlockRules(next, blockedUrls);
     throw error;
   }
   if (type === 'add-block') await redirectOpenTabs([entry]).catch(console.error);
@@ -119,7 +117,15 @@ function initialize() {
     }).catch(console.error);
 }
 
-chrome.runtime.onInstalled.addListener(initialize);
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'update') {
+    pendingBlocklist = pendingBlocklist.then(async () => {
+      const { blockedUrls = [] } = await chrome.storage.local.get('blockedUrls');
+      if (blockedUrls.length) await replaceBlockRules(blockedUrls, blockedUrls);
+    }).catch(console.error);
+  }
+  return pendingBlocklist.then(initialize);
+});
 chrome.runtime.onStartup.addListener(initialize);
 chrome.alarms.onAlarm.addListener(({ name }) => {
   if (name === DAY_ALARM) refresh();
