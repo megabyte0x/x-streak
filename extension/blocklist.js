@@ -22,8 +22,8 @@ export function normalizeEntry(value) {
 }
 
 export function entryPattern({ hostname, port, path }) {
-  const includeSubdomains = !path && !port && !hostname.startsWith('[') && !/^\d+(\.\d+){3}$/.test(hostname);
-  const subdomains = includeSubdomains ? '(?:[^./:@]+\\.)*' : '';
+  const includeSubdomains = !port && !hostname.startsWith('[') && !/^\d+(\.\d+){3}$/.test(hostname);
+  const subdomains = includeSubdomains ? '(?:[^./:@?#]+\\.)*' : '';
   const authority = `(?:[^/?#]*@)?${subdomains}${escapeRegex(hostname)}\\.?`;
   const origin = port === '80' || port === '443'
     ? `(?:https?://${authority}:${port}|${port === '80' ? 'http' : 'https'}://${authority})`

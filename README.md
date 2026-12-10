@@ -16,7 +16,7 @@ The streak starts at zero on installation. Opening any page on `x.com` or one of
 Click **X Streak** in the toolbar and enter a domain or URL prefix under **Blocked URLs**. Nothing is blocked by default.
 
 - `reddit.com` blocks the whole site and its subdomains.
-- `www.youtube.com/shorts` blocks that path prefix on that exact host. Path and query matching is case-sensitive and works with both HTTP and HTTPS.
+- `youtube.com/shorts` blocks that path prefix on YouTube and its subdomains, including `www.youtube.com` and `m.youtube.com`. An entry with an explicit port matches only the named host and port. Path and query matching is case-sensitive and works with both HTTP and HTTPS.
 
 Blocked pages show the URL and the live streak timer instead of the site. Adding an entry also redirects matching tabs that are already open. A blocked visit to X does not reset the streak. To unblock a site, click **Remove** beside its entry and revisit the URL.
 
